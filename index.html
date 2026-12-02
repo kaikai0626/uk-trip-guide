@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英国行程 · 12.9 – 12.15</title>
+<style>
+:root{
+  --ink:#1c2320; --ink2:#4d5752; --line:#e4dfd5; --bg:#f7f4ed; --card:#fffdf8;
+  --green:#1f4d3d; --green-l:#2f6d57; --brick:#b4432c; --sand:#c9a227;
+  --warn-bg:#fdf4e6; --warn-bd:#e5b25c; --risk-bg:#fdecea; --risk-bd:#dd7566;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  padding-bottom:40px;overflow-wrap:break-word}
+header{background:var(--green);color:#f3efe4;padding:22px 18px 18px}
+header .k{font-size:11px;letter-spacing:.3em;opacity:.7}
+header h1{margin:7px 0 5px;font-size:25px;font-weight:700;letter-spacing:.01em}
+header .sub{font-size:13px;opacity:.85}
+header .meta{margin-top:13px;display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12px;opacity:.92}
+nav{position:sticky;top:0;z-index:50;background:rgba(247,244,237,.97);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);display:flex;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 0 auto;min-width:76px;border:0;background:none;padding:13px 8px;font-size:14px;
+  color:var(--ink2);font-family:inherit;cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap}
+nav button.on{color:var(--green);font-weight:700;border-bottom-color:var(--green)}
+main{padding:16px 14px;max-width:780px;margin:0 auto}
+section{display:none} section.on{display:block}
+h2{font-size:17px;margin:28px 0 10px;padding-left:10px;border-left:4px solid var(--brick);line-height:1.4}
+h2:first-child{margin-top:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-bottom:11px}
+.card h3{margin:0 0 9px;font-size:15.5px;line-height:1.5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:20px;background:#eef1ea;color:var(--green);
+  border:1px solid #d7ded3;font-weight:700;white-space:nowrap;letter-spacing:.02em}
+.tag.b{background:#fbeeea;color:var(--brick);border-color:#f0d5cd}
+.tag.s{background:#fbf6e2;color:#87690f;border-color:#eadfae}
+.tag.p{background:#f0f1f4;color:#4a5468;border-color:#dcdfe6}
+/* 键值行：改为逐行 flex，长文本自动换行且缩进对齐 */
+.kv{font-size:13.5px}
+.kv .r{display:flex;gap:10px;padding:3px 0;border-bottom:1px dashed #eee9de}
+.kv .r:last-child{border-bottom:0}
+.kv .r .k{flex:0 0 58px;color:#8d968f;font-size:13px}
+.kv .r .v{flex:1;color:var(--ink);font-weight:600;line-height:1.6}
+/* 提示条：只有第一个标题行是块级，正文内 <b> 保持行内 */
+.warn,.risk{border-radius:10px;padding:11px 13px;margin-bottom:12px;font-size:13.8px;line-height:1.7}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-bd)}
+.risk{background:var(--risk-bg);border:1px solid var(--risk-bd)}
+.warn>.h,.risk>.h{display:block;font-weight:700;margin-bottom:4px;font-size:13.8px}
+.risk>.h{color:#963424}
+.warn>.h{color:#8a6414}
+.warn b,.risk b{font-weight:700;color:#20201c}
+/* 行程时间轴 */
+.tl{border-left:2px solid var(--line);margin-left:7px;padding-left:16px}
+.tl .row{position:relative;padding-bottom:15px}
+.tl .row::before{content:'';position:absolute;left:-23px;top:8px;width:9px;height:9px;border-radius:50%;
+  background:var(--green);border:2px solid var(--bg)}
+.tl .t{font-size:11.5px;color:var(--brick);font-weight:700;letter-spacing:.05em}
+.tl .c{font-size:14px;font-weight:600;line-height:1.55}
+.tl .n{font-size:12.5px;color:var(--ink2);line-height:1.55}
+/* Day 卡 */
+.day{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.day>summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;gap:10px;align-items:flex-start}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary::after{content:'▾';margin-left:auto;color:#9aa29d;font-size:13px;transition:.2s;padding-top:4px}
+.day[open]>summary::after{transform:rotate(180deg)}
+.day .dno{flex:0 0 auto;font-size:11px;font-weight:800;color:#fff;background:var(--green);
+  padding:3px 7px;border-radius:5px;margin-top:3px;letter-spacing:.04em}
+.day .dti{font-size:15px;font-weight:700;line-height:1.45}
+.day .dsub{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:1px}
+.dbody{padding:0 14px 15px;border-top:1px solid var(--line)}
+.sun{font-size:12.5px;color:#87690f;background:#fbf6e2;border:1px solid #ecdfae;border-radius:8px;
+  padding:7px 10px;margin:12px 0 4px;line-height:1.6}
+.stop{border-left:2.5px solid var(--sand);padding:2px 0 2px 12px;margin:15px 0}
+.stop .tm{font-size:11.5px;color:var(--brick);font-weight:800;letter-spacing:.04em}
+.stop .sh{font-weight:700;font-size:14.5px;line-height:1.5;margin-top:1px}
+.stop .ds{font-size:13.5px;color:var(--ink2);margin-top:4px;line-height:1.68}
+.tips{margin-top:8px;font-size:12.8px;background:#f2f4ef;border-radius:8px;padding:9px 11px;color:#3c4944;line-height:1.65}
+.tips ul{margin:0;padding-left:16px}
+.tips li{margin:3px 0}
+.tips li::marker{color:#9aa89f}
+.alt{margin-top:15px;background:#f5f2e9;border:1px dashed #cec6b3;border-radius:10px;padding:11px 13px}
+.alt .ah{font-size:12px;font-weight:800;color:#7a5c10;letter-spacing:.06em;margin-bottom:6px}
+.alt .grp{font-size:12px;font-weight:700;color:var(--green);margin:9px 0 3px}
+.alt ul{margin:0;padding-left:17px;font-size:13px;color:var(--ink2);line-height:1.65}
+.alt li{margin:4px 0}
+.alt li b{color:var(--ink)}
+.anchor{font-size:12.5px;background:#fdecea;border:1px solid #f0c0b8;border-radius:8px;
+  padding:8px 11px;margin-top:14px;color:#8e3222;line-height:1.6}
+/* 清单 */
+.pk{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:11px;padding:13px 15px}
+.pk h3{margin:0 0 6px;font-size:15px}
+.pk label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;cursor:pointer;line-height:1.55}
+.pk input{margin-top:4px;width:17px;height:17px;accent-color:var(--green);flex:0 0 auto}
+.pk label.done span.tx{text-decoration:line-through;color:#a6ada8}
+.pk .note{display:block;font-size:12px;color:#8d968f;line-height:1.5;margin-top:1px}
+.bar{display:flex;align-items:center;gap:10px;background:var(--green);color:#f3efe4;border-radius:10px;
+  padding:10px 13px;margin-bottom:12px;font-size:13.5px;position:sticky;top:45px;z-index:20}
+.bar .pr{flex:1;height:6px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
+.bar .pr i{display:block;height:100%;background:var(--sand);width:0;transition:.3s}
+.bar button{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);color:#f3efe4;
+  border-radius:6px;padding:4px 9px;font-size:12px;font-family:inherit;cursor:pointer}
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);line-height:1.5}
+th{background:#eef1ea;color:var(--green);font-size:12px;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.nowrap{white-space:nowrap}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.wc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.wc .ct{font-size:15px;font-weight:700;color:var(--green)}
+.wc .tp{font-size:23px;font-weight:800;margin:3px 0;letter-spacing:-.01em}
+.wc .tp small{font-size:12px;font-weight:500;color:var(--ink2)}
+.wc .ln{font-size:12.5px;color:var(--ink2);line-height:1.55}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);
+  background:#f0f2ee;border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.legend span{display:flex;align-items:center;gap:5px}
+.dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+.dot.r{background:var(--risk-bd)} .dot.y{background:var(--warn-bd)} .dot.d{background:#cec6b3}
+footer{text-align:center;font-size:11.5px;color:#9aa29d;padding:26px 14px 0;line-height:1.8}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="k">U N I T E D &nbsp; K I N G D O M</div>
+  <h1>英国 7 日行程手册</h1>
+  <div class="sub">2026.12.09 – 12.15　伦敦 · 曼彻斯特 · 爱丁堡 · 格拉斯哥</div>
+  <div class="meta">
+    <span>✈ MU201 / MU202</span><span>🚆 4 段铁路</span><span>🏨 4 晚</span><span>🧍 H***</span>
+  </div>
+</header>
+
+<nav>
+  <button class="on" data-t="s1">总览</button>
+  <button data-t="s2">每日路线</button>
+  <button data-t="s3">行李清单</button>
+  <button data-t="s4">天气穿衣</button>
+</nav>
+
+<main>
+
+<!-- ======================= 总览 ======================= -->
+<section id="s1" class="on">
+
+  <div class="risk">
+    <div class="h">🔴 全程唯一高风险：12/14 晚换乘</div>
+    21:11 到伦敦 Kings Cross，当晚要住盖特威克机场。步行 5 分钟到隔壁 St Pancras 换 Thameslink 直达 Gatwick（约 50 分钟），22:30 前后到店。<b>周一夜间常有轨道工程，出发前必须查当晚末班车</b>，详见 Day 6。
+  </div>
+  <div class="warn">
+    <div class="h">🟡 12/9 抵达住处时间（可直接转告房东）</div>
+    预计 <b>09:30–10:30</b> 到住处。跟房东约「<b>10:30 左右到，先寄存行李</b>」即可——正式入住是 13:00。中国护照不能走 eGate，须排人工边检，清晨是红眼航班集中时段，30–60 分钟很正常。
+  </div>
+  <div class="warn">
+    <div class="h">🟡 12/13 格拉斯哥往返票尚未购买</div>
+    爱丁堡 ↔ 格拉斯哥每 15–30 分钟一班、单程约 50 分钟，<b>周日全天可买 off-peak 往返</b>，建议昨天或今天在 TrainPal 上先买好，避免早上现买排队。
+  </div>
+
+  <h2>行程时间轴</h2>
+  <div class="tl">
+    <div class="row"><div class="t">12/09 三 01:50</div><div class="c">浦东 T1 → 盖特威克 N</div><div class="n">MU201 · 06:30 落地 · 12h40m</div></div>
+    <div class="row"><div class="t">12/09 三 10:30</div><div class="c">到住处放行李（大伦敦 Airbnb）</div><div class="n">房东 B. ｜ 13:00 入住 ｜ 12/11 11:00 退房</div></div>
+    <div class="row"><div class="t">12/11 五 08:46</div><div class="c">London Euston → Manchester Piccadilly</div><div class="n">11:44 到达 ｜ TrainPal 电子票</div></div>
+    <div class="row"><div class="t">12/11 五 15:00</div><div class="c">ibis Manchester Centre Princess Street</div><div class="n">携程 ｜ 12/12 12:00 退房</div></div>
+    <div class="row"><div class="t">12/12 六 10:24</div><div class="c">Manchester Oxford Road → Edinburgh Waverley</div><div class="n">13:33 到达 ｜ TrainPal 电子票</div></div>
+    <div class="row"><div class="t">12/12 六 15:00</div><div class="c">Hub by Premier Inn Edinburgh（Rose Street）</div><div class="n">去哪儿 ｜ 共 2 晚 ｜ 12/14 12:00 退房</div></div>
+    <div class="row"><div class="t">12/13 日 09:00</div><div class="c">Edinburgh Waverley ⇄ Glasgow Queen Street</div><div class="n">当日往返 ｜ 票需另买</div></div>
+    <div class="row"><div class="t">12/14 一 17:00</div><div class="c">Edinburgh Waverley → London Kings Cross</div><div class="n">21:11 到达 ｜ TrainPal 电子票</div></div>
+    <div class="row"><div class="t">12/14 一 22:30</div><div class="c">ibis Styles London Gatwick Airport</div><div class="n">去哪儿 ｜ 不可取消</div></div>
+    <div class="row"><div class="t">12/15 二 10:30</div><div class="c">盖特威克 N → 浦东 T1</div><div class="n">MU202 · 12/16 06:05 落地</div></div>
+  </div>
+
+  <h2>机票</h2>
+  <div class="card">
+    <h3>东方航空 MU201 <span class="tag">去程</span> <span class="tag p">去哪儿</span></h3>
+    <div class="kv">
+      <div class="r"><span class="k">日期</span><span class="v">12 月 9 日（周三）</span></div>
+      <div class="r"><span class="k">起飞</span><span class="v">01:50　浦东 T1</span></div>
+      <div class="r"><span class="k">落地</span><span class="v">06:30　盖特威克 N 航站楼</span></div>
+      <div class="r"><span class="k">机型</span><span class="v">波音 787（大）· 经济舱 · 12h40m</span></div>
+      <div class="r"><span class="k">行李</span><span class="v">托运 1×23KG ／ 手提 1×8KG</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>东方航空 MU202 <span class="tag b">返程</span> <span class="tag p">去哪儿</span></h3>
+    <div class="kv">
+      <div class="r"><span class="k">日期</span><span class="v">12 月 15 日（周二）</span></div>
+      <div class="r"><span class="k">起飞</span><span class="v">10:30　盖特威克 N 航站楼</span></div>
+      <div class="r"><span class="k">落地</span><span class="v">12 月 16 日 06:05　浦东 T1</span></div>
+      <div class="r"><span class="k">时长</span><span class="v">11h35m</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>订票信息</h3>
+    <div class="kv">
+      <div class="r"><span class="k">乘机人</span><span class="v">H***</span></div>
+      <div class="r"><span class="k">票号</span><span class="v">781****0805</span></div>
+      <div class="r"><span class="k">预订号</span><span class="v">VQ****</span></div>
+      <div class="r"><span class="k">联系</span><span class="v">已登记</span></div>
+    </div>
+  </div>
+
+  <h2>火车 <span class="tag p" style="vertical-align:middle">TrainPal</span></h2>
+  <table>
+    <tr><th>日期</th><th>区间</th><th>时间</th></tr>
+    <tr><td class="nowrap">12/11 五</td><td>London Euston → Manchester Piccadilly</td><td class="nowrap">08:46 → 11:44</td></tr>
+    <tr><td class="nowrap">12/12 六</td><td>Manchester Oxford Road → Edinburgh Waverley</td><td class="nowrap">10:24 → 13:33</td></tr>
+    <tr><td class="nowrap">12/14 一</td><td>Edinburgh Waverley → London Kings Cross</td><td class="nowrap">17:00 → 21:11</td></tr>
+    <tr><td class="nowrap">12/13 日</td><td>Edinburgh Waverley ⇄ Glasgow Queen Street</td><td class="nowrap">待买</td></tr>
+  </table>
+  <div class="warn" style="margin-top:12px">
+    <div class="h">🟡 英国火车三条铁律</div>
+    ① 单程票（Single）<b>只对应这一班车</b>，错过通常不能免费改签；② 站台号常在发车前 10–20 分钟才上屏，<b>务必提前 30 分钟到站</b>；③ 电子票在 TrainPal App 里，<b>提前截图或下载离线</b>，站内信号经常不稳。
+  </div>
+
+  <h2>住宿</h2>
+  <div class="card">
+    <h3>Airbnb · 大伦敦 <span class="tag">12/9 – 12/11</span> <span class="tag p">Airbnb</span></h3>
+    <div class="kv">
+      <div class="r"><span class="k">地址</span><span class="v">Oval / Stockwell 一带（详址见 Airbnb App）</span></div>
+      <div class="r"><span class="k">房东</span><span class="v">房东</span></div>
+      <div class="r"><span class="k">入住</span><span class="v">12/9 13:00 后</span></div>
+      <div class="r"><span class="k">退房</span><span class="v">12/11 11:00 前</span></div>
+    </div>
+    <div class="tips">最近地铁 Stockwell（Victoria / Northern 线）或 Oval（Northern 线），进城 10–15 分钟。</div>
+  </div>
+  <div class="card">
+    <h3>ibis Manchester Centre Princess Street <span class="tag">12/11 – 12/12</span> <span class="tag p">携程</span></h3>
+    <div class="kv">
+      <div class="r"><span class="k">订单</span><span class="v">1128********7108</span></div>
+      <div class="r"><span class="k">已付</span><span class="v">已付（到店另付 £1.2）</span></div>
+      <div class="r"><span class="k">入住</span><span class="v">12/11 15:00 后</span></div>
+      <div class="r"><span class="k">退房</span><span class="v">12/12 12:00 前</span></div>
+    </div>
+    <div class="tips">到 Manchester Oxford Road 车站步行约 10 分钟，12/12 赶 10:24 的车很从容。<br>取消政策：当地时间 <b>12/10 23:59 前取消收取部分费用</b>，之后不可取消或修改。</div>
+  </div>
+  <div class="card">
+    <h3>Hub by Premier Inn Edinburgh City Centre <span class="tag">12/12 – 12/14</span> <span class="tag p">去哪儿</span></h3>
+    <div class="kv">
+      <div class="r"><span class="k">地址</span><span class="v">Rose Street 一带</span></div>
+      <div class="r"><span class="k">订单</span><span class="v">4546****4471</span></div>
+      <div class="r"><span class="k">已付</span><span class="v">已付（共 2 晚）</span></div>
+      <div class="r"><span class="k">入住</span><span class="v">12/12 15:00 后</span></div>
+      <div class="r"><span class="k">退房</span><span class="v">12/14 12:00 前</span></div>
+      <div class="r"><span class="k">配套</span><span class="v">免费 WiFi · 免费行李寄存</span></div>
+    </div>
+    <div class="tips">Rose Street 就在王子街北侧背街，到 Waverley 车站步行 8 分钟。<b>12/14 退房后可免费寄存行李到下午</b>，不用拖着箱子逛。<br>早餐需另付 £6/人，两晚都不含早，楼下 Rose Street 上有的是咖啡馆。</div>
+  </div>
+  <div class="card">
+    <h3>ibis Styles London Gatwick Airport <span class="tag">12/14 – 12/15</span> <span class="tag p">去哪儿</span></h3>
+    <div class="kv">
+      <div class="r"><span class="k">地址</span><span class="v">County Oak, 克劳利</span></div>
+      <div class="r"><span class="k">订单</span><span class="v">4546****2116 · 确认号 1800***364</span></div>
+      <div class="r"><span class="k">已付</span><span class="v">已付 · 不可取消</span></div>
+      <div class="r"><span class="k">房型</span><span class="v">双人房 · 1.51m 大床 · 13–16㎡</span></div>
+      <div class="r"><span class="k">入住</span><span class="v">12/14 15:00 后（实际约 22:30 到店）</span></div>
+    </div>
+    <div class="tips">酒店不在航站楼内，位于机场北侧克劳利，<b>需确认夜间接驳车</b>，没有就打车 10–15 分钟。<br>早餐 £14.5/人，不含早；12/15 早上赶飞机，建议机场或便利店解决。</div>
+  </div>
+</section>
+
+<!-- ======================= 每日路线 ======================= -->
+<section id="s2">
+  <div class="legend">
+    <span><i class="dot r"></i> 硬时间 / 风险</span>
+    <span><i class="dot y"></i> 需注意</span>
+    <span><i class="dot d"></i> 余力备选</span>
+  </div>
+  <div class="warn">
+    <div class="h">🗂 每天的读法</div>
+    每天只排 <b>2–3 个主点</b>，其余收在底部「◆ 余力备选」里，累了直接跳过。🔴 是当天必须守住的时间点，其余都可以浮动。
+  </div>
+  <div class="warn">
+    <div class="h">⏱ 12 月英国的真实可玩时间</div>
+    日出约 08:00、日落约 15:50（爱丁堡 15:40 更早）。<b>天黑后只剩室内和灯光街景</b>，所以户外和拍照点全部压在 09:00–15:30。
+  </div>
+
+  <!-- D1 -->
+  <details class="day" open>
+    <summary><span class="dno">D1</span><span><span class="dti">12/09 周三 · 落地 + 休息 + 摄政街夜景</span><span class="dsub">睡一觉再出门，今晚只干一件事</span></span></summary>
+    <div class="dbody">
+      <div class="sun">☀ 日出 07:52 ／ 日落 15:52　｜　今天最重要的事：把时差扳过来，不是刷景点</div>
+
+      <div class="stop">
+        <div class="tm">06:30 – 08:15　入境</div>
+        <div class="sh">盖特威克 → 边检 → 取行李</div>
+        <div class="ds">中国护照走人工柜台，清晨红眼集中，30–60 分钟属正常。备好返程机票截图和住宿地址，偶尔会被问。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">08:15 – 09:45　进城</div>
+        <div class="sh">Thameslink 到 Blackfriars / London Bridge</div>
+        <div class="ds">住处在伦敦南区，<b>Thameslink 比 Gatwick Express 更顺也更便宜</b>。全程刷 Visa / Mastercard 感应或 Apple Pay 即可，不用买 Oyster，同一天多次刷会自动按日封顶。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">10:30　到家</div>
+        <div class="sh">🔴 跟房东 B. 碰面，放行李</div>
+        <div class="ds">提前约好 10:30 寄存行李。放下东西后<b>先别躺下</b>——补觉最多 1 小时，睡过头今晚就废了。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">11:30 – 15:00　吃 + 睡</div>
+        <div class="sh">住处周边吃饭，回民宿休息</div>
+        <div class="ds">Stockwell / Clapham 一带随便找家咖啡馆吃顿热早饭，然后回民宿睡 1–2 小时。<b>设好 15:30 的闹钟</b>，宁可被闹醒也不要睡到天黑。</div>
+        <div class="tips"><ul>
+          <li>房间暖气通常很足，睡觉别把外套盖在身上，容易更困</li>
+          <li>如果实在睡不着，出去晒 20 分钟太阳比躺着有效</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">16:00 – 19:30</div>
+        <div class="sh">🔴 摄政街圣诞灯（白天版 + 夜景版）</div>
+        <div class="ds">从 Oval 坐 Northern 线到 Oxford Circus，先沿摄政街的大弧线往南走到 Piccadilly Circus。<b>16:00 出门刚好赶上天黑前 20 分钟，16:30 灯一亮就是全程最值的一眼</b>。中途拐进 Carnaby Street 看当年的装置灯。</div>
+        <div class="tips"><ul>
+          <li>摄政街的天使灯是全伦敦最出名的圣诞灯饰，<b>免费，无需预约</b></li>
+          <li>Liberty London 百货（木构老楼，圣诞布置极精致）就在附近，免费进</li>
+          <li>周四才是 late night，周三大店约 20:00–21:00 关门，别逛太晚</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">19:30　晚饭</div>
+        <div class="sh">Soho 吃饭，然后直接回家</div>
+        <div class="ds">Soho 选择最多，吃完不要再安排任何行程。<b>今晚 22:30 前上床</b>，明天才算真正开始。</div>
+      </div>
+
+      <div class="alt">
+        <div class="ah">◆ 余力备选（只挑一个，或者一个都不去）</div>
+        <ul>
+          <li><b>Borough Market</b> — 若上午出关特别快，可先去吃顿早午餐，约 17:00 收摊</li>
+          <li><b>Tate Modern 泰特现代</b> — 免费、无需预约、10:00–18:00，就在南岸，落地日最省力</li>
+          <li><b>Covent Garden</b> — 巨型槲寄生圣诞树，离摄政街 10 分钟，顺手逛</li>
+        </ul>
+      </div>
+      <div class="anchor">🔴 10:30 与房东碰面　｜　🔴 15:30 闹钟，别睡过</div>
+    </div>
+  </details>
+
+  <!-- D2 -->
+  <details class="day">
+    <summary><span class="dno">D2</span><span><span class="dti">12/10 周四 · 伦敦白天</span><span class="dsub">海德公园 + Winter Wonderland + 老书店与新街区</span></span></summary>
+    <div class="dbody">
+      <div class="sun">☀ 日出 07:53 ／ 日落 15:52　｜　今天只排两个主点，天黑前收工</div>
+
+      <div class="stop">
+        <div class="tm">10:00 – 12:30</div>
+        <div class="sh">🔴 海德公园 + Winter Wonderland</div>
+        <div class="ds">从 Hyde Park Corner 进，沿 Serpentine 湖走到东北角。<b>Winter Wonderland 是全伦敦最大的圣诞游乐场</b>，德式木屋、热红酒、冰雪秀，白天人比晚上少一半。</div>
+        <div class="tips"><ul>
+          <li>公园<b>免费</b>；Winter Wonderland <b>入场免费但需官网预约免费时段票</b>，工作日白天通常现场也能进，别赌</li>
+          <li>Serpentine Gallery 免费，周一闭馆，周四正常开</li>
+          <li>草地这个季节基本是湿的，穿防水鞋</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">13:00 – 15:00</div>
+        <div class="sh">Marylebone 街区 + Daunt Books</div>
+        <div class="ds">从公园东北角出来就是 Marylebone。<b>Daunt Books 的橡木长廊是伦敦最好看的书店</b>，沿 Marylebone High Street 一圈小店也很好逛。午饭就在这条街上解决。</div>
+        <div class="tips"><ul>
+          <li>书店免费，周日营业时间短，周四正常</li>
+          <li>这一带是伦敦本地中产的生活区，游客密度远低于西区</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">15:00 – 15:50</div>
+        <div class="sh">Regent's Park / Primrose Hill 看日落</div>
+        <div class="ds">从 Marylebone 往北 15 分钟就是 Regent's Park。<b>Primrose Hill 是伦敦最好的免费天际线机位</b>，爬 5 分钟就到顶，15:40 前后正好是落日。</div>
+        <div class="tips"><ul>
+          <li>免费、全天开放、无需预约</li>
+          <li>风大，看 10 分钟就够，别硬扛</li>
+        </ul></div>
+      </div>
+
+      <div class="alt">
+        <div class="ah">◆ 余力备选（分四类，按你当天的心情挑）</div>
+
+        <div class="grp">A. 免费高空观景（都要提前订）</div>
+        <ul>
+          <li><b>Horizon 22</b> — 22 Bishopsgate 58 层，<b>伦敦最高的免费观景台</b>，需官网订免费时段，比 Sky Garden 人少</li>
+          <li><b>Sky Garden</b> — 空中花园，免费但热门时段要提前 2–3 周</li>
+          <li><b>The Garden at 120</b> — 金融城屋顶花园，免费、通常不用预约，离 Horizon 22 五分钟</li>
+        </ul>
+
+        <div class="grp">B. 老伦敦的怪地方（都不收钱）</div>
+        <ul>
+          <li><b>Postman's Park 邮差公园</b> — 墙上有 54 块「平凡人舍己救人」纪念瓷牌，全伦敦最动人的小地方</li>
+          <li><b>Leadenhall Market</b> — 维多利亚铁艺拱廊，《哈利波特》对角巷取景地，周末几乎不开，工作日傍晚最美</li>
+          <li><b>Leake Street Arches</b> — Waterloo 站底下的涂鸦隧道，24 小时开放，可以看着人现场喷</li>
+          <li><b>Neal's Yard</b> — Covent Garden 旁的彩色小院，五分钟逛完</li>
+          <li><b>Sir John Soane's Museum</b> — 伦敦最奇特的私人收藏屋，免费，<b>周一周二闭馆</b>，常需官网预约</li>
+        </ul>
+
+        <div class="grp">C. 你大概率没去过、但很有名</div>
+        <ul>
+          <li><b>Barbican Conservatory 巴比肯温室</b> — 水泥野兽派建筑里藏着一座热带雨林，<b>只在部分周日开放、需预约</b>，是全伦敦最反差的地方</li>
+          <li><b>The Postal Museum + Mail Rail</b> — 坐一段废弃的邮政地下小火车，需买票预约</li>
+          <li><b>Horniman Museum</b> — 免费的自然史博物馆，有只网红海象标本，南区，稍远</li>
+          <li><b>Kenwood House</b> — Hampstead Heath 边上的庄园，免费，收藏伦勃朗自画像</li>
+          <li><b>Greenwich 格林尼治</b> — 本初子午线、Cutty Sark 帆船、老市场，坐 DLR 去半天刚好</li>
+        </ul>
+
+        <div class="grp">D. 市集与街区（按星期挑）</div>
+        <ul>
+          <li><b>Brick Lane + Spitalfields</b> — 周日最热闹，古着、咖喱、涂鸦；Beigel Bake 的盐牛肉贝果 24 小时开</li>
+          <li><b>Camden Market</b> — 全伦敦最大的市集，天天开，运河边</li>
+          <li><b>Little Venice → Camden 运河步道</b> — 沿 Regent's Canal 走 45 分钟，冬天人少，很安静</li>
+          <li><b>Columbia Road 花市</b> — <b>只在周日 08:00–15:00</b>，但你在伦敦的周日全在苏格兰，去不了</li>
+        </ul>
+
+        <div class="grp">E. 兜底（你去过，但下雨能用）</div>
+        <ul>
+          <li><b>大英博物馆</b> — 免费，需预约入场时段</li>
+          <li><b>V&amp;A 博物馆</b> — 免费，周五开到 22:00</li>
+          <li><b>国家美术馆</b> — 免费，特拉法加广场</li>
+        </ul>
+      </div>
+      <div class="anchor">🔴 无硬时间，但建议今天在官网把 Winter Wonderland 时段票订好</div>
+    </div>
+  </details>
+
+  <!-- D3 -->
+  <details class="day">
+    <summary><span class="dno">D3</span><span><span class="dti">12/11 周五 · 伦敦 → 曼彻斯特</span><span class="dsub">回母校那半天</span></span></summary>
+    <div class="dbody">
+      <div class="sun">☀ 曼城 日出 08:15 ／ 日落 15:51　｜　今天唯一的目标：别误车</div>
+
+      <div class="stop">
+        <div class="tm">07:00 – 08:16</div>
+        <div class="sh">🔴 退房 → Euston 车站</div>
+        <div class="ds">Oval 坐 Northern 线直达 Euston，约 20 分钟。<b>08:16 前必须进站</b>，早高峰地铁很挤，拖箱子多留 15 分钟。</div>
+        <div class="tips"><ul>
+          <li>站台号发车前 10–20 分钟才上屏，到了先站到大屏底下</li>
+          <li>TrainPal 电子票<b>提前截图</b>，站内信号差</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">11:44 – 13:00</div>
+        <div class="sh">到站 → 酒店寄存 → 午饭</div>
+        <div class="ds">Piccadilly 到 ibis Princess Street 步行约 12 分钟。15:00 才能入住，先寄存行李，午饭就近在 Northern Quarter 解决。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">13:00 – 15:30</div>
+        <div class="sh">🔴 曼彻斯特大学 · 旧地重游</div>
+        <div class="ds">沿 Oxford Road 一路往南是曼大主轴，Whitworth Hall 的哥特红砖主楼、Sackville Gardens 的图灵雕像。<b>这段按你自己的记忆走就行</b>，我不替你排。</div>
+        <div class="tips"><ul>
+          <li><b>John Rylands Library</b>：免费，新哥特式阅览室全英最美之一，<b>周一常闭</b>，周五开放，通常 17:00 闭馆</li>
+          <li><b>Whitworth Art Gallery</b>：曼大美术馆，在公园里，免费</li>
+          <li>不想走路就跳上任意一辆南向巴士，Oxford Road 是全欧最繁忙的公交走廊</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">16:00 – 晚</div>
+        <div class="sh">Northern Quarter → 曼城圣诞市集</div>
+        <div class="ds">入住后休整，傍晚去 Northern Quarter（涂鸦、黑胶、独立咖啡），再去 Albert Square 一带。<b>曼城圣诞市集是全英规模最大的之一</b>，12 月中正是最热闹的时候。</div>
+        <div class="tips"><ul>
+          <li>市集免费进，热红酒杯子要押金（可退可留作纪念）</li>
+          <li>周五晚上 18:00–20:00 本地人下班高峰，想拍照就早点或晚点去</li>
+        </ul></div>
+      </div>
+
+      <div class="alt">
+        <div class="ah">◆ 余力备选</div>
+        <ul>
+          <li><b>Science and Industry Museum</b> — 世界第一条客运铁路原址，免费，部分展馆常年翻修</li>
+          <li><b>Chetham's Library</b> — 1653 年英语世界最古老公共图书馆，<b>必须提前预约</b>，周末不开</li>
+          <li><b>老特拉福德 Tour</b> — 需预约，比赛日不开放，半天塞不下</li>
+        </ul>
+      </div>
+      <div class="anchor">🔴 08:16 前到 Euston 站内　｜　08:46 发车，单程票错过不补</div>
+    </div>
+  </details>
+
+  <!-- D4 -->
+  <details class="day">
+    <summary><span class="dno">D4</span><span><span class="dti">12/12 周六 · 曼彻斯特 → 爱丁堡</span><span class="dsub">到了就进老城，天黑才收</span></span></summary>
+    <div class="dbody">
+      <div class="sun">☀ 爱丁堡 日出 08:30 ／ 日落 15:40　｜　今天只有一个主点：王子街的灯</div>
+
+      <div class="stop">
+        <div class="tm">09:30 – 10:24</div>
+        <div class="sh">🔴 退房 → Oxford Road 车站</div>
+        <div class="ds">酒店到 Oxford Road 步行约 10 分钟，<b>09:50 前到站</b>。注意是 <b>Oxford Road，不是 Piccadilly</b>，别走错。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">13:33 – 15:00</div>
+        <div class="sh">Waverley 到站 → Hub 放行李</div>
+        <div class="ds">Waverley 到 Rose Street 的 Hub 步行 8 分钟。15:00 才能入住，酒店有免费寄存。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">15:10 – 17:00</div>
+        <div class="sh">🔴 王子街 + 圣诞市集</div>
+        <div class="ds">你点名的必去项。<b>Princes Street Gardens 的圣诞市集是全英最有气氛的之一</b>——摩天轮、旋转木马，背景是山崖上的城堡。15:40 天黑、灯一亮就是高光时刻，今天这个顺序刚好。</div>
+        <div class="tips"><ul>
+          <li>市集<b>入场免费</b>，游乐设施单项收费，部分热门项目官网可预约</li>
+          <li><b>周六晚上人极多</b>，包放前面</li>
+          <li>机位：从 The Mound 或 Castle Street 往高处走，能拍到「市集灯光 + 城堡剪影」</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">17:00 – 晚</div>
+        <div class="sh">Victoria Street / Grassmarket 晚饭</div>
+        <div class="ds">从市集往南上坡就是老城。Victoria Street 的彩色弧形街夜里打灯最好看，Grassmarket 一圈老酒吧，Haggis 配威士忌就在这儿。</div>
+      </div>
+
+      <div class="alt">
+        <div class="ah">◆ 余力备选</div>
+        <ul>
+          <li><b>卡尔顿山</b> — 20 分钟爬完，爱丁堡最好的全景，免费全天开。今天天气好就 15:20 上去看日落</li>
+          <li><b>爱丁堡城堡</b> — 需买票、建议官网提前订，冬季约 16:00 停止入场，今天来不及，留给 D6</li>
+          <li><b>The Real Mary King's Close</b> — 地下老街导览，必须预约，适合天黑后</li>
+        </ul>
+      </div>
+      <div class="anchor">🔴 09:50 前到 Manchester Oxford Road 站</div>
+    </div>
+  </details>
+
+  <!-- D5 -->
+  <details class="day">
+    <summary><span class="dno">D5</span><span><span class="dti">12/13 周日 · 格拉斯哥一日往返</span><span class="dsub">苏格兰最大城市，50 分钟就到</span></span></summary>
+    <div class="dbody">
+      <div class="sun">☀ 格拉斯哥 日出 08:35 ／ 日落 15:38　｜　今天走路多，穿最舒服的鞋</div>
+
+      <div class="warn">
+        <div class="h">🎫 车票先买好</div>
+        爱丁堡 Waverley ⇄ 格拉斯哥 Queen Street，<b>每 15–30 分钟一班、单程约 50 分钟</b>。周日全天可买 off-peak 往返票，<b>建议提前在 TrainPal 买好</b>，省得早上现买排队。
+      </div>
+
+      <div class="stop">
+        <div class="tm">09:00 – 09:52</div>
+        <div class="sh">🔴 Waverley → Glasgow Queen Street</div>
+        <div class="ds">酒店走过去 8 分钟。<b>08:40 到站</b>。这趟车穿过苏格兰中部，一路都是牧场。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">10:00 – 11:30</div>
+        <div class="sh">Buchanan Street → George Square → 大教堂</div>
+        <div class="ds">出站就是 Buchanan Street 步行街（全英最好的购物街之一）。往东走到 George Square 看市政厅，再上坡到 <b>Glasgow Cathedral</b> 和旁边的 <b>Necropolis 墓园</b>——山坡上全是维多利亚墓碑，俯瞰全城，是格拉斯哥最特别的一眼。</div>
+        <div class="tips"><ul>
+          <li>大教堂免费；Necropolis 免费全天开放，爬 10 分钟</li>
+          <li>周日很多店 11:00 才开，上午街上很空，正好拍照</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">11:45 – 13:00</div>
+        <div class="sh">Merchant City 午饭</div>
+        <div class="ds">从大教堂下坡就是 Merchant City，格拉斯哥餐饮最集中的老仓库区，周日 Brunch 选择很多。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">13:30 – 15:00</div>
+        <div class="sh">🔴 Kelvingrove 美术馆（西区）</div>
+        <div class="ds">从市中心坐地铁（环形线，约 10 分钟）或打车 10 分钟到西区。<b>Kelvingrove 是全苏格兰最好的美术馆之一</b>，达利《圣约翰十字架上的基督》就挂在这儿，免费。</div>
+        <div class="tips"><ul>
+          <li><b>免费</b>；<b>周日 11:00–17:00</b>（周一至四、周六 10:00–17:00，周五日 11:00 开）</li>
+          <li>馆内有管风琴演奏，通常下午 13:00 或 15:00 有一场，值得等一下</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">15:10 – 16:30</div>
+        <div class="sh">格拉斯哥大学 + Ashton Lane</div>
+        <div class="ds">从 Kelvingrove 步行 15 分钟到格大。<b>主楼的哥特回廊是哈利波特的灵感来源之一</b>，免费进。旁边的 Ashton Lane 是条铺着鹅卵石的小巷，全是酒吧和餐馆，天黑前后灯串最好看。</div>
+        <div class="tips"><ul>
+          <li>校园免费开放，考试季部分楼不对外</li>
+          <li>16:30 天就快黑了，这段正好接上晚饭</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">17:30 – 19:00　晚饭 → 返程</div>
+        <div class="sh">🔴 19:00 Queen Street 上车</div>
+        <div class="ds">在西区或市中心吃完晚饭，<b>18:40 到 Queen Street 站</b>。19:00 发车，19:52 回到爱丁堡。</div>
+      </div>
+
+      <div class="alt">
+        <div class="ah">◆ 余力备选（时间不够就砍，不要硬塞）</div>
+        <ul>
+          <li><b>Riverside Museum</b> — 扎哈设计的交通博物馆，免费，通常 17:00 闭馆，想去就得砍掉格大</li>
+          <li><b>Glasgow 大教堂旁的 Provand's Lordship</b> — 格拉斯哥最老的房子，免费</li>
+          <li><b>Barras 市集</b> — 东区老市集，<b>只在周末开</b>，很有市井气，但和主路线方向相反</li>
+          <li><b>Willow Tea Rooms</b> — 麦金托什设计的茶室，需预约，下午茶</li>
+        </ul>
+      </div>
+      <div class="anchor">🔴 08:40 到 Waverley　｜　🔴 18:40 回到 Queen Street</div>
+    </div>
+  </details>
+
+  <!-- D6 -->
+  <details class="day">
+    <summary><span class="dno">D6</span><span><span class="dti">12/14 周一 · 爱丁堡上午 → 伦敦 → 盖特威克</span><span class="dsub">上午只爬一座山，下午只走一条街</span></span></summary>
+    <div class="dbody">
+      <div class="sun">☀ 爱丁堡 日出 08:33 ／ 日落 15:40　｜　今天真正重要的只有一件事：17:00 那趟车</div>
+
+      <div class="stop">
+        <div class="tm">08:45 – 11:00</div>
+        <div class="sh">亚瑟王座 Arthur's Seat</div>
+        <div class="ds">从 Holyrood Park 入口走常规路线，登顶约 45–60 分钟，整个爱丁堡和福斯湾一览无余。这是全程最后一次户外。</div>
+        <div class="tips"><ul>
+          <li><b>免费、全天开放、无需预约</b></li>
+          <li>⚠️ 12 月山上湿滑、风极大，<b>没有防滑鞋或当天下雨就换成卡尔顿山</b>（20 分钟、台阶路、同样出片）</li>
+          <li>山上没厕所没补给，出发前解决</li>
+          <li>体力不够就整个跳过，直接睡到 10 点——今天不欠这一个景点</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">11:30 – 12:00</div>
+        <div class="sh">回酒店退房，行李寄存</div>
+        <div class="ds">Hub 含免费寄存，<b>把箱子留在酒店</b>，空手到 16:30 再回来取，这是今天最省力的安排。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">12:30 – 15:00</div>
+        <div class="sh">皇家一英里慢走 + 午饭</div>
+        <div class="ds">从城堡广场一路走到荷里路德宫。<b>沿途的小巷（close）一条条钻进去，比赶景点有意思</b>。在 Cockburn Street 或 Grassmarket 吃午饭。</div>
+        <div class="tips"><ul>
+          <li>街道免费；<b>圣吉尔斯大教堂</b>免费进（建议捐 £5），周一开放</li>
+          <li><b>荷里路德宫</b>需买票，王室入住期间闭宫，12 月通常正常开</li>
+          <li><b>很多小博物馆周一闭馆</b>，今天别指望临时进馆</li>
+          <li>爱丁堡城堡若想去，就砍掉亚瑟王座：冬季约 09:30–17:00、16:00 停止入场，需官网买票</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">15:00 – 16:30</div>
+        <div class="sh">留白：找家咖啡馆坐着</div>
+        <div class="ds">今天刻意不排第三个点。接下来是 4 小时火车 + 一次换乘，<b>让腿和脑子都歇一下</b>。</div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">16:30 – 17:00</div>
+        <div class="sh">🔴 取行李 → 进站</div>
+        <div class="ds">16:30 回 Hub 取箱子，步行 8 分钟进站，<b>16:40 前到站盯屏</b>。</div>
+        <div class="tips"><ul>
+          <li>上车前买好晚饭，餐车贵且可能卖完</li>
+          <li>充电宝充满，长途车插座不一定每个座位都有</li>
+        </ul></div>
+      </div>
+
+      <div class="stop">
+        <div class="tm">21:11 – 22:30</div>
+        <div class="sh">🔴 Kings Cross → 盖特威克机场酒店（全程最紧一段）</div>
+        <div class="ds">出站后<b>步行 5 分钟到隔壁 St Pancras International</b>，搭 <b>Thameslink 直达 Gatwick Airport</b>，约 50 分钟；到机场再转接驳车或打车 10–15 分钟。预计 22:30 前后到店。</div>
+        <div class="tips"><ul>
+          <li>⚠️ <b>Thameslink 深夜班次变稀，且周一晚常有夜间工程</b>，出发前一定要在 National Rail 或 Citymapper 查当晚最后几班</li>
+          <li>如果火车晚点超过 30 分钟：改去 Victoria 坐 Gatwick Express；最后手段叫 Uber（市区到盖特威克约 £80–110，1 小时）</li>
+          <li>酒店已付不可取消，<b>提前在 App 留言告知 22:30 后到店</b>，并存好前台电话</li>
+        </ul></div>
+      </div>
+
+      <div class="alt">
+        <div class="ah">◆ 余力备选（替代上午那座山）</div>
+        <ul>
+          <li><b>苏格兰国家博物馆</b> — 免费、周一开放、通常 10:00–17:00，雨天首选</li>
+          <li><b>卡尔顿山</b> — 20 分钟，最省力的全景</li>
+          <li><b>苏格兰国家美术馆</b> — 王子街花园边上，免费</li>
+        </ul>
+      </div>
+      <div class="anchor">🔴 16:40 到 Waverley　｜　🔴 21:11 到站后直接走向 St Pancras，不要逛</div>
+    </div>
+  </details>
+
+  <!-- D7 -->
+  <details class="day">
+    <summary><span class="dno">D7</span><span><span class="dti">12/15 周二 · 返程</span><span class="dsub">盖特威克 → 上海</span></span></summary>
+    <div class="dbody">
+      <div class="stop">
+        <div class="tm">07:00 – 08:00</div>
+        <div class="sh">🔴 退房 → N 航站楼</div>
+        <div class="ds">10:30 起飞，国际航班提前 2.5 小时，<b>08:00 前到值机柜台</b>。酒店在机场外，算上接驳 15 分钟，<b>07:30 前必须离店</b>。</div>
+        <div class="tips"><ul>
+          <li>盖特威克早高峰安检队伍很长，宁可早到</li>
+          <li><b>退税</b>：英国已取消游客实体店离境退税，机场不用排队办，别白等</li>
+          <li>手提行李液体仍按 100ml 执行，安检前提前拿出来</li>
+        </ul></div>
+      </div>
+      <div class="stop">
+        <div class="tm">10:30</div>
+        <div class="sh">MU202 起飞 → 12/16 06:05 落地浦东 T1</div>
+      </div>
+      <div class="anchor">🔴 08:00 前到 N 航站楼值机柜台</div>
+    </div>
+  </details>
+</section>
+
+<!-- ======================= 行李 ======================= -->
+<section id="s3">
+  <div class="bar">
+    <span id="pt">0 / 0</span>
+    <span class="pr"><i id="pi"></i></span>
+    <button id="rs">重置</button>
+  </div>
+  <div class="warn">
+    <div class="h">📦 用法</div>
+    勾选状态自动存在本机浏览器，路上可以一项项划掉。托运限重 <b>23kg</b>、手提 <b>8kg</b>，去程留点余量。衣物部分只列<b>容易被忘、且难在当地买</b>的，外套和裤子你自己配。
+  </div>
+  <div id="pkWrap"></div>
+</section>
+
+<!-- ======================= 天气 ======================= -->
+<section id="s4">
+  <div class="warn">
+    <div class="h">📡 关于预报</div>
+    下面是四座城市 <b>12 月中旬的气候常态</b>，不是实时预报。英国天气预报超过 7 天基本没参考价值——<b>12/5 前后把实况发我，我直接更新这一页</b>。
+  </div>
+
+  <h2>四城气候常态（12 月中旬）</h2>
+  <div class="wgrid">
+    <div class="wc"><div class="ct">伦敦</div><div class="tp">3° – 9°<small> ℃</small></div>
+      <div class="ln">约 1/3 的日子下雨 ｜ 风小 ｜ 体感比数字暖</div></div>
+    <div class="wc"><div class="ct">曼彻斯特</div><div class="tp">2° – 8°<small> ℃</small></div>
+      <div class="ln">全英最多雨的城市之一 ｜ 伞几乎天天用</div></div>
+    <div class="wc"><div class="ct">爱丁堡</div><div class="tp">1° – 7°<small> ℃</small></div>
+      <div class="ln">风极大 ｜ 体感常低 3–5° ｜ 偶有雨夹雪</div></div>
+    <div class="wc"><div class="ct">格拉斯哥</div><div class="tp">2° – 8°<small> ℃</small></div>
+      <div class="ln">比爱丁堡湿润 ｜ 风略小 ｜ 阴天居多</div></div>
+  </div>
+
+  <h2>日照时间表</h2>
+  <table>
+    <tr><th>日期</th><th>城市</th><th>日出</th><th>日落</th><th>白昼</th></tr>
+    <tr><td class="nowrap">12/09</td><td>伦敦</td><td class="nowrap">07:52</td><td class="nowrap">15:52</td><td class="nowrap">8h00m</td></tr>
+    <tr><td class="nowrap">12/10</td><td>伦敦</td><td class="nowrap">07:53</td><td class="nowrap">15:52</td><td class="nowrap">7h59m</td></tr>
+    <tr><td class="nowrap">12/11</td><td>曼彻斯特</td><td class="nowrap">08:15</td><td class="nowrap">15:51</td><td class="nowrap">7h36m</td></tr>
+    <tr><td class="nowrap">12/12</td><td>爱丁堡</td><td class="nowrap">08:30</td><td class="nowrap">15:40</td><td class="nowrap">7h10m</td></tr>
+    <tr><td class="nowrap">12/13</td><td>格拉斯哥</td><td class="nowrap">08:35</td><td class="nowrap">15:38</td><td class="nowrap">7h03m</td></tr>
+    <tr><td class="nowrap">12/14</td><td>爱丁堡</td><td class="nowrap">08:33</td><td class="nowrap">15:40</td><td class="nowrap">7h07m</td></tr>
+    <tr><td class="nowrap">12/15</td><td>伦敦</td><td class="nowrap">07:58</td><td class="nowrap">15:53</td><td class="nowrap">7h55m</td></tr>
+  </table>
+  <div class="tips" style="margin-top:10px">天文常年值，误差几分钟。<b>格拉斯哥 15:38 就天黑，是全程最早的一天</b>，Kelvingrove 之后基本只剩室内和酒吧。</div>
+
+  <h2>穿衣：三层法</h2>
+  <div class="card">
+    <h3>① 贴身层 <span class="tag">排汗</span></h3>
+    <div class="ds" style="font-size:13.5px;color:var(--ink2)">美利奴羊毛或速干内衣 2–3 套。<b>不要纯棉</b>——出汗后贴身发冷，是英国冬天最容易感冒的原因。这层可以买一次性的，穿完就扔，省行李。</div>
+  </div>
+  <div class="card">
+    <h3>② 保暖层 <span class="tag">锁温</span></h3>
+    <div class="ds" style="font-size:13.5px;color:var(--ink2)">薄羽绒内胆 / 抓绒 / 厚毛衣。室内暖气很足（火车、博物馆、商场都热），<b>必须是能随时脱下塞包里的款式</b>。</div>
+  </div>
+  <div class="card">
+    <h3>③ 外层 <span class="tag b">防风防水</span></h3>
+    <div class="ds" style="font-size:13.5px;color:var(--ink2)">带帽的防水风衣或冲锋衣。<b>英国的雨多是斜风细雨，伞经常撑不住，帽子比伞管用</b>，爱丁堡和格拉斯哥尤其如此。</div>
+  </div>
+  <div class="card">
+    <h3>关键配件</h3>
+    <div class="ds" style="font-size:13.5px;color:var(--ink2)"><b>防水鞋</b>（每天 1.5 万步以上，街面常年潮湿，最值得投资的一件）· 围巾 · 触屏手套 · 保温杯。</div>
+  </div>
+</section>
+
+<footer>
+  行程手册 · 最后更新 2026-12-02<br>
+  景点开放时间与票务政策按冬季常规整理，出发前以各官网为准
+</footer>
+</main>
+
+<script>
+/* tabs */
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.getElementById(b.dataset.t).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+});
+
+/* packing */
+const PACK=[
+ ["证件与文件",[
+   ["护照","有效期 6 个月以上"],
+   ["英国签证 / 电子签确认件",""],
+   ["往返机票行程单","入境可能被要求出示"],
+   ["4 家住宿确认单截图","Airbnb 地址 + 3 家酒店订单号"],
+   ["3 张火车票 + 格拉斯哥往返票（离线截图）","TrainPal 里提前截"],
+   ["旅行保险单",""],
+   ["信用卡 2 张（Visa / Master）","地铁火车直接感应，不用买 Oyster"],
+   ["少量现金 £50–100","市集小摊、押金"],
+   ["护照复印件 + 证件照 2 张","和原件分开放"]
+ ]],
+ ["电子设备",[
+   ["英标转换插头 ×2","⚠️ 英国是 G 型三脚方插，欧标不通用，最常忘的一件"],
+   ["多口 USB 充电头","一个转换头带全家"],
+   ["充电宝（≤100Wh，必须手提）","火车 4 小时靠它"],
+   ["手机 + 充电线",""],
+   ["相机 + 备用电池","冬天掉电快，电池贴身放"],
+   ["降噪耳机","12 小时红眼航班"],
+   ["eSIM 或漫游开通","落地就要能上网"]
+ ]],
+ ["一次性用品（关键：省行李、省洗衣）",[
+   ["一次性内裤 ×7","每天一条，回程行李直接空出一格"],
+   ["一次性袜子 ×7","走路多、鞋里潮，这个最实用"],
+   ["一次性压缩毛巾 ×4","民宿和 Hub 房型不常换毛巾"],
+   ["一次性浴巾 ×2",""],
+   ["卸妆巾 / 洁面湿巾","英国酒店多不提供"],
+   ["一次性马桶垫 ×10","车站、景点公厕用"],
+   ["一次性拖鞋 ×2 双","飞机上和酒店都用得上"],
+   ["一次性雨披 ×2","爱丁堡风大撑不住伞时的应急"],
+   ["密封袋 ×6","装脏衣服 / 湿袜子，回程分装"],
+   ["一次性内衣洗涤袋（可选）","不想带一次性就带这个"]
+ ]],
+ ["衣物（只列容易忘的，外套裤子你自配）",[
+   ["保暖速干内衣 ×3","不要纯棉，或用一次性替代"],
+   ["厚袜子 ×3–4","配防水鞋"],
+   ["围巾 / 帽子 / 触屏手套","爱丁堡、格拉斯哥必备"],
+   ["防水步行鞋（穿在脚上）","每天 1.5 万步"],
+   ["备用鞋 ×1","鞋湿了第二天穿什么"],
+   ["一套稍正式的衣服","下午茶、好餐厅、拍照"]
+ ]],
+ ["洗漱与药品",[
+   ["常用药：感冒、退烧、肠胃、止痛","英国买药麻烦，自己带"],
+   ["创可贴 + 足贴","走路多，磨脚是大概率事件"],
+   ["护手霜 / 唇膏 / 身体乳","英国冬天极干，暖气房更干"],
+   ["洗漱分装（≤100ml，手提）",""],
+   ["隐形眼镜 / 备用眼镜",""]
+ ]],
+ ["长途飞行与随手",[
+   ["颈枕 + 眼罩 + 耳塞","12h40m 红眼"],
+   ["压缩袜","长途飞行防腿肿"],
+   ["保温杯","英国到处能接热水"],
+   ["折叠购物袋","英国塑料袋收费"],
+   ["小零食","夜间航班餐食时间错位"],
+   ["湿巾 / 免洗洗手液",""]
+ ]],
+ ["出发前 72 小时",[
+   ["值机选座（MU201 / MU202）",""],
+   ["跟房东 B. 确认 10:30 寄存行李","决定 12/9 上午怎么安排"],
+   ["买格拉斯哥往返票","TrainPal，off-peak 往返"],
+   ["预约 Winter Wonderland 免费时段票","12/10 用"],
+   ["查 12/14 晚 Thameslink 末班车","全程最高风险点"],
+   ["告知盖特威克酒店「22:30 后到店」","订单不可取消，务必沟通"],
+   ["确认机场酒店夜间接驳车",""],
+   ["下载离线地图（四城）",""],
+   ["所有票单截图存相册","断网也能用"],
+   ["把实时天气预报发给助手更新页面",""]
+ ]]
+];
+
+const wrap=document.getElementById('pkWrap');
+PACK.forEach((g,gi)=>{
+  const d=document.createElement('div');d.className='pk';
+  const h=document.createElement('h3');h.textContent=g[0];d.appendChild(h);
+  g[1].forEach((it,ii)=>{
+    const l=document.createElement('label');
+    const cb=document.createElement('input');cb.type='checkbox';cb.id='p_'+gi+'_'+ii;
+    const sp=document.createElement('span');
+    const tx=document.createElement('span');tx.className='tx';tx.textContent=it[0];sp.appendChild(tx);
+    if(it[1]){const n=document.createElement('span');n.className='note';n.textContent=it[1];sp.appendChild(n);}
+    l.appendChild(cb);l.appendChild(sp);d.appendChild(l);
+  });
+  wrap.appendChild(d);
+});
+
+const KEY='uk1215pack_v2';
+function save(){
+  const o={};document.querySelectorAll('#pkWrap input').forEach(i=>o[i.id]=i.checked);
+  try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+}
+function sync(){
+  const all=document.querySelectorAll('#pkWrap input');
+  let n=0;
+  all.forEach(i=>{if(i.checked)n++;i.closest('label').classList.toggle('done',i.checked)});
+  document.getElementById('pt').textContent=n+' / '+all.length;
+  document.getElementById('pi').style.width=(all.length?n/all.length*100:0)+'%';
+}
+try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'{}');
+  Object.keys(s).forEach(k=>{const e=document.getElementById(k);if(e)e.checked=s[k]});
+}catch(e){}
+document.querySelectorAll('#pkWrap input').forEach(i=>i.onchange=()=>{save();sync()});
+document.getElementById('rs').onclick=()=>{
+  document.querySelectorAll('#pkWrap input').forEach(i=>i.checked=false);save();sync();};
+sync();
+</script>
+</body>
+</html>
